@@ -85,6 +85,7 @@
         html {
             scroll-behavior: initial;
             font-size: 16px;
+            overflow-x: hidden;
         }
         body {
             font-family: var(--font-body);
@@ -361,12 +362,12 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 20px 5%;
+            padding: 16px 5%;
             z-index: 1000;
             transition: all var(--transition-fast);
         }
         header.scrolled {
-            padding: 15px 5%;
+            padding: 12px 5%;
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -379,29 +380,32 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
         .logo {
             font-family: var(--font-heading);
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             z-index: 1001;
+            white-space: nowrap;
         }
         .logo i {
             color: var(--soft-orange);
-            font-size: 1.8rem;
+            font-size: 1.6rem;
         }
         .nav-links {
             display: flex;
-            gap: 30px;
+            gap: 24px;
             align-items: center;
         }
         .nav-links a {
             font-weight: 500;
             position: relative;
             padding: 5px 0;
+            font-size: 0.95rem;
         }
         .nav-links a::after {
             content: '';
@@ -420,7 +424,8 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 14px;
+            flex-shrink: 0;
         }
         .theme-toggle {
             background: none;
@@ -429,6 +434,7 @@
             color: var(--text-main);
             cursor: pointer;
             transition: transform var(--transition-fast);
+            padding: 4px;
         }
         .theme-toggle:hover {
             transform: rotate(15deg) scale(1.1);
@@ -445,17 +451,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 4px;
         }
         .cart-icon-btn:hover {
             transform: scale(1.1);
         }
         .cart-badge {
             position: absolute;
-            top: -5px;
-            right: -8px;
+            top: -4px;
+            right: -6px;
             background: var(--soft-orange);
             color: #fff;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: bold;
             width: 20px;
             height: 20px;
@@ -472,12 +479,14 @@
             gap: 6px;
             cursor: pointer;
             z-index: 1001;
+            padding: 4px;
         }
         .hamburger span {
-            width: 30px;
-            height: 2px;
+            width: 28px;
+            height: 2.5px;
             background: var(--text-main);
             transition: var(--transition-fast);
+            border-radius: 4px;
         }
 
         /* ==========================================================================
@@ -717,9 +726,11 @@
             display: flex;
             gap: 20px;
             margin-bottom: 20px;
+            flex-wrap: wrap;
         }
         .radio-card {
             flex: 1;
+            min-width: 120px;
             position: relative;
             border: 2px solid var(--border-color);
             border-radius: var(--radius-md);
@@ -914,7 +925,7 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            padding-top: 120px;
+            padding-top: 100px;
             overflow: hidden;
         }
         .hero-grid {
@@ -924,24 +935,26 @@
             align-items: center;
         }
         .hero-content h1 {
-            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
             margin-bottom: 24px;
             line-height: 1.1;
         }
         .hero-content p {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--text-muted);
             margin-bottom: 40px;
             max-width: 500px;
         }
         .hero-btns {
             display: flex;
-            gap: 20px;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
         }
         .hero-image-wrapper {
             position: relative;
             border-radius: var(--radius-full);
-            padding: 20px;
+            padding: 16px;
             background: linear-gradient(135deg, rgba(255, 155, 66, 0.2), rgba(212, 175, 55, 0.2));
             box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.5);
             aspect-ratio: 1;
@@ -984,7 +997,7 @@
         /* Slide indicator dots */
         .slider-dots {
             position: absolute;
-            bottom: 30px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
@@ -992,7 +1005,7 @@
             z-index: 10;
             background: rgba(0, 0, 0, 0.3);
             backdrop-filter: blur(8px);
-            padding: 8px 16px;
+            padding: 6px 14px;
             border-radius: var(--radius-full);
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
@@ -1094,10 +1107,12 @@
             background: rgba(255, 155, 66, 0.1);
             padding: 12px;
             border-radius: 50%;
+            flex-shrink: 0;
         }
         .feature-item h4 {
             font-family: var(--font-body);
             font-weight: 600;
+            font-size: 1rem;
         }
         .about-image {
             border-radius: var(--radius-lg);
@@ -1107,6 +1122,9 @@
         }
         .about-image img {
             transition: transform 0.8s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .about-image:hover img {
             transform: scale(1.05);
@@ -1155,7 +1173,9 @@
         .menu-title-row {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .menu-title-row h3 {
             font-family: var(--font-body);
@@ -1190,6 +1210,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
+            font-size: 1rem;
         }
         .add-btn:hover {
             background: var(--soft-orange);
@@ -1288,72 +1309,6 @@
         .gallery-overlay i {
             color: #fff;
             font-size: 2rem;
-        }
-
-        /* ==========================================================================
-           TESTIMONIALS SECTION
-           ========================================================================== */
-        .testimonials {
-            background: var(--bg-alt);
-        }
-        .testimonial-slider {
-            display: flex;
-            gap: 30px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding: 20px 0;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .testimonial-slider::-webkit-scrollbar {
-            display: none;
-        }
-        .testimonial-card {
-            flex: 0 0 400px;
-            scroll-snap-align: center;
-            padding: 40px;
-        }
-        .stars {
-            color: var(--soft-orange);
-            margin-bottom: 20px;
-            font-size: 1.2rem;
-        }
-        .testimonial-text {
-            font-size: 1.1rem;
-            font-style: italic;
-            margin-bottom: 24px;
-        }
-        .author-info h4 {
-            font-family: var(--font-body);
-            font-weight: 600;
-        }
-        .author-info p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-        .slider-controls {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 40px;
-        }
-        .slider-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: var(--transition-fast);
-        }
-        .slider-btn:hover {
-            background: var(--soft-orange);
-            color: #fff;
-            border-color: var(--soft-orange);
         }
 
         /* ==========================================================================
@@ -1558,6 +1513,130 @@
             font-size: 0.9rem;
         }
 
+        /* ==========================================================================
+           LEGAL MODALS
+           ========================================================================== */
+        .legal-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            padding: 20px;
+        }
+        .legal-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .legal-modal-content {
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        .legal-modal-overlay.open .legal-modal-content {
+            transform: scale(1) translateY(0);
+        }
+        /* Sticky header */
+        .legal-modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-main);
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 248, 240, 0.85);
+        }
+        [data-theme="dark"] .legal-modal-header {
+            background: rgba(20, 18, 16, 0.85);
+        }
+        .legal-modal-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        .legal-modal-close {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+        .legal-modal-close:hover {
+            background: var(--soft-orange);
+            color: #fff;
+            border-color: var(--soft-orange);
+            transform: rotate(90deg);
+        }
+        .legal-modal-body {
+            padding: 32px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .legal-modal-body .last-updated {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .legal-modal-body h3 {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--soft-orange);
+        }
+        .legal-modal-body p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .legal-modal-body ul {
+            list-style: disc;
+            padding-left: 24px;
+            margin-bottom: 12px;
+        }
+        .legal-modal-body ul li {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 4px;
+        }
+        .legal-modal-body .section-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 24px 0;
+        }
+
         @keyframes bounceIn {
             0% {
                 transform: scale(0);
@@ -1624,12 +1703,13 @@
             }
             .gallery-grid {
                 grid-template-columns: 1fr 1fr;
+                gap: 16px;
             }
             section {
                 padding: 80px 5%;
             }
             .hero {
-                padding-top: 100px;
+                padding-top: 80px;
             }
             .features-grid {
                 grid-template-columns: 1fr;
@@ -1667,6 +1747,34 @@
                 width: 8px;
                 height: 8px;
             }
+            .hero-content h1 {
+                font-size: clamp(2.4rem, 8vw, 3.2rem);
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .btn-primary {
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            .logo i {
+                font-size: 1.4rem;
+            }
+            .cart-icon-btn {
+                font-size: 1.4rem;
+            }
+            .legal-modal-header h2 {
+                font-size: 1.5rem;
+            }
+            .legal-modal-header {
+                padding: 16px 20px;
+            }
+            .legal-modal-body {
+                padding: 20px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1677,10 +1785,6 @@
             .footer-grid {
                 grid-template-columns: 1fr;
             }
-            .testimonial-card {
-                flex: 0 0 100%;
-                padding: 30px 20px;
-            }
             .radio-group {
                 flex-direction: column;
                 gap: 10px;
@@ -1690,17 +1794,49 @@
             }
             .floating-tracker {
                 border-radius: 50%;
-                width: 60px;
-                height: 60px;
+                width: 56px;
+                height: 56px;
                 justify-content: center;
                 padding: 0;
+                bottom: 16px;
+                left: 16px;
             }
             .floating-tracker i {
                 margin: 0;
+                font-size: 1.8rem;
             }
             .special-img {
                 width: 200px;
                 height: 200px;
+            }
+            .checkout-content,
+            .tracker-content {
+                padding: 24px 16px;
+            }
+            .contact-info,
+            .contact-form {
+                padding: 24px;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+            .cart-header h3 {
+                font-size: 1.2rem;
+            }
+            .legal-modal-content {
+                max-height: 95vh;
+            }
+            .legal-modal-body {
+                padding: 16px;
             }
         }
     </style>
@@ -1741,7 +1877,7 @@
         <nav>
             <a href="#" class="logo">
                 <i class="ph-fill ph-cooking-pot"></i>
-                Home Bite <span style="font-weight: 300; font-size: 1rem; margin-top: 5px;">by Jyothi</span>
+                Home Bite
             </a>
 
             <ul class="nav-links">
@@ -1950,6 +2086,165 @@
         </div>
     </div>
 
+    <!-- =========================================================
+    LEGAL MODALS
+    ========================================================= -->
+
+    <!-- Privacy Policy Modal -->
+    <div class="legal-modal-overlay" id="privacy-modal">
+        <div class="legal-modal-content glass-card">
+            <div class="legal-modal-header">
+                <h2>Privacy Policy</h2>
+                <button class="legal-modal-close" onclick="closeLegalModal('privacy-modal')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="legal-modal-body">
+                <div class="last-updated">Last Updated: July 16, 2026</div>
+                <p>At Home Bite by Jyothi, we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you interact with our website and services.</p>
+                <div class="section-divider"></div>
+                <h3>Introduction</h3>
+                <p>Home Bite by Jyothi ("we", "our", "us") operates this website and offers homemade food products. This policy applies to all visitors, customers, and users of our services. By using our website, you consent to the practices described in this policy.</p>
+                <h3>Information We Collect</h3>
+                <p>We may collect the following types of information:</p>
+                <ul>
+                    <li><strong>Customer Information:</strong> Name, phone number, email address, delivery address, and order history.</li>
+                    <li><strong>Order Information:</strong> Details of products you purchase, quantity, price, and order preferences.</li>
+                    <li><strong>Contact Details:</strong> When you contact us via WhatsApp, email, or our enquiry form, we may store your contact information.</li>
+                    <li><strong>Payment Information:</strong> We do not store or process payment details directly; payments are handled through third-party providers (e.g., UPI, cash on delivery).</li>
+                </ul>
+                <h3>How We Use Your Information</h3>
+                <p>We use your information to:</p>
+                <ul>
+                    <li>Process and fulfill your orders.</li>
+                    <li>Communicate with you about order status, delivery, and pickup.</li>
+                    <li>Respond to your enquiries and provide customer support.</li>
+                    <li>Improve our products and services based on feedback and preferences.</li>
+                    <li>Send you promotional offers or updates only with your explicit consent.</li>
+                </ul>
+                <h3>Data Security</h3>
+                <p>We implement appropriate technical and organizational measures to protect your data against unauthorized access, alteration, disclosure, or destruction. All data is stored securely and accessed only by authorized personnel.</p>
+                <h3>Cookies</h3>
+                <p>Our website uses cookies to enhance your experience, such as remembering cart items and preferences. You can control cookie settings in your browser. However, disabling cookies may affect certain functionalities.</p>
+                <h3>Third-Party Services</h3>
+                <p>We may use third-party services (e.g., WhatsApp for communication, Google Maps for location) that have their own privacy policies. We are not responsible for their practices. We encourage you to review their policies.</p>
+                <h3>Customer Rights</h3>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access the personal data we hold about you.</li>
+                    <li>Request correction or deletion of your data.</li>
+                    <li>Withdraw consent for marketing communications.</li>
+                    <li>Lodge a complaint with a data protection authority if you believe your rights are infringed.</li>
+                </ul>
+                <h3>Contact Information</h3>
+                <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                <p><strong>Home Bite by Jyothi</strong><br>
+                Sathyanatha Stores, Brahmavara, Udupi, Karnataka, India<br>
+                WhatsApp: +91 8073687256</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Refund Policy Modal -->
+    <div class="legal-modal-overlay" id="refund-modal">
+        <div class="legal-modal-content glass-card">
+            <div class="legal-modal-header">
+                <h2>Refund Policy</h2>
+                <button class="legal-modal-close" onclick="closeLegalModal('refund-modal')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="legal-modal-body">
+                <div class="last-updated">Last Updated: July 16, 2026</div>
+                <p>At Home Bite by Jyothi, we take great care in preparing our homemade products to ensure freshness and quality. However, we understand that issues may occasionally arise. This Refund Policy outlines the circumstances under which refunds may be provided.</p>
+                <div class="section-divider"></div>
+                <h3>General Policy</h3>
+                <p>Since we deal in perishable homemade food items, we generally do not offer refunds for change of mind or order cancellations once the preparation has started. Our products are made fresh on order, and cancellations may not be possible after a certain stage.</p>
+                <h3>Eligibility for Refund</h3>
+                <p>Refunds are only provided in the following cases:</p>
+                <ul>
+                    <li><strong>Wrong item delivered:</strong> If you receive a product different from what you ordered.</li>
+                    <li><strong>Damaged product:</strong> If the product arrives damaged due to packaging or transit.</li>
+                    <li><strong>Quality issue:</strong> If the product is stale, spoiled, or does not meet our quality standards.</li>
+                </ul>
+                <h3>How to Request a Refund</h3>
+                <p>If you believe you are eligible for a refund, please contact us within <strong>24 hours</strong> of receiving your order. You can reach us via WhatsApp at <strong>+91 8073687256</strong> or through our enquiry form. Please provide:</p>
+                <ul>
+                    <li>Your order ID and contact details.</li>
+                    <li>A clear description of the issue.</li>
+                    <li>Photographic proof (if possible) showing the problem.</li>
+                </ul>
+                <p>We may request additional information to verify the claim. Once we verify the issue, we will process your refund within 7-10 business days.</p>
+                <h3>Refund Method</h3>
+                <p>Refunds will be issued via the original payment method (e.g., UPI reverse, cash refund for COD orders). For COD orders, we may offer a replacement or a voucher for future orders at our discretion.</p>
+                <h3>Exceptions</h3>
+                <p>Refunds are not provided for:</p>
+                <ul>
+                    <li>Change of mind or dislike of taste.</li>
+                    <li>Delays in delivery caused by external factors (e.g., weather, traffic).</li>
+                    <li>Orders that are correctly fulfilled but not collected on time for self-pickup.</li>
+                </ul>
+                <h3>Customer-Friendly Approach</h3>
+                <p>We value your satisfaction and aim to resolve any issues fairly. If you have any concerns about your order, please reach out to us—we will do our best to make things right.</p>
+                <h3>Contact Us</h3>
+                <p>For any questions regarding this Refund Policy, please contact us at:</p>
+                <p><strong>Home Bite by Jyothi</strong><br>
+                Sathyanatha Stores, Brahmavara, Udupi, Karnataka, India<br>
+                WhatsApp: +91 8073687256</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div class="legal-modal-overlay" id="terms-modal">
+        <div class="legal-modal-content glass-card">
+            <div class="legal-modal-header">
+                <h2>Terms of Service</h2>
+                <button class="legal-modal-close" onclick="closeLegalModal('terms-modal')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="legal-modal-body">
+                <div class="last-updated">Last Updated: July 16, 2026</div>
+                <p>Welcome to Home Bite by Jyothi. By using our website and services, you agree to comply with the following Terms of Service. Please read them carefully before placing an order.</p>
+                <div class="section-divider"></div>
+                <h3>Acceptance of Terms</h3>
+                <p>By accessing this website or placing an order, you agree to be bound by these Terms of Service. If you do not agree with any part, you should not use our services.</p>
+                <h3>Ordering Process</h3>
+                <p>All orders are subject to availability and confirmation. Once you place an order, we will send you an acknowledgment via WhatsApp. Orders are considered accepted only upon our confirmation. We reserve the right to refuse or cancel orders for any reason, including product availability or pricing errors.</p>
+                <h3>Pricing</h3>
+                <p>All prices listed are in Indian Rupees (₹) and are inclusive of applicable taxes. Prices are subject to change without prior notice. The final price will be confirmed at the time of order confirmation.</p>
+                <h3>Availability</h3>
+                <p>Our products are handmade in small batches, and availability may vary. We strive to keep our inventory updated, but we cannot guarantee that all items will be in stock at all times. In case of unavailability, we will contact you with alternatives or cancel your order.</p>
+                <h3>Delivery</h3>
+                <p>We offer home delivery within a certain radius of Brahmavara. Delivery charges may apply based on distance. Delivery times are estimates and may vary due to external factors. We are not liable for delays beyond our control.</p>
+                <h3>Self Pickup</h3>
+                <p>If you choose self-pickup, you are required to collect your order from our location at Sathyanatha Stores, Brahmavara, within the specified time window. Failure to collect on time may result in cancellation without refund.</p>
+                <h3>Customer Responsibilities</h3>
+                <p>As a customer, you agree to:</p>
+                <ul>
+                    <li>Provide accurate and complete information for your order and delivery.</li>
+                    <li>Ensure that someone is available to receive the delivery at the specified address.</li>
+                    <li>Notify us immediately of any issues with your order.</li>
+                </ul>
+                <h3>Payment</h3>
+                <p>We accept payments via Cash on Delivery (COD), UPI, and Pay Later options. For UPI, you must complete the payment as per the instructions provided. We are not responsible for payment failures due to technical issues on the payment provider's side.</p>
+                <h3>Limitation of Liability</h3>
+                <p>To the maximum extent permitted by law, Home Bite by Jyothi shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or services. Our total liability is limited to the amount paid for the order in question.</p>
+                <h3>Changes to Products</h3>
+                <p>We reserve the right to modify or discontinue any product without notice. We may also change ingredients or recipes to maintain quality and availability.</p>
+                <h3>Business Rights</h3>
+                <p>We reserve all rights to:</p>
+                <ul>
+                    <li>Update these Terms at any time without prior notice.</li>
+                    <li>Refuse service to anyone for any reason.</li>
+                    <li>Terminate accounts or orders if we suspect fraudulent activity.</li>
+                </ul>
+                <h3>Contact Information</h3>
+                <p>If you have any questions regarding these Terms, please contact us:</p>
+                <p><strong>Home Bite by Jyothi</strong><br>
+                Sathyanatha Stores, Brahmavara, Udupi, Karnataka, India<br>
+                WhatsApp: +91 8073687256</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- End Legal Modals -->
+
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="blob blob-1"></div>
@@ -1993,7 +2288,7 @@
 
             <div class="about-content">
                 <div class="about-image reveal fade-right">
-                    <img src="https://images.unsplash.com/photo-1556910103-1c02745a872f?auto=format&fit=crop&w=800&q=80" alt="Cooking with love">
+                    <img src="0https://img.magnific.com/premium-photo/indian-woman-cooking-kitchen-with-steam-rising-from-pot-morning-light_633842-28270.jpg?semt=ais_hybrid&w=740&q=80" alt="Indian Kitchen">
                 </div>
 
                 <div class="about-text reveal fade-left">
@@ -2192,57 +2487,7 @@
         </div>
     </dialog>
 
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <div class="container">
-            <div class="section-header reveal fade-up">
-                <h2>Happy Customers</h2>
-                <p>Hear what people say about our treats.</p>
-            </div>
-
-            <div class="testimonial-slider reveal fade-up" id="t-slider">
-                <div class="testimonial-card glass-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"Absolutely delicious! The taste reminds me of traditional cooking. The Banana chips are a must-try."</p>
-                    <div class="author-info">
-                        <h4>Ananya Rao</h4>
-                        <p>Regular Customer</p>
-                    </div>
-                </div>
-                <div class="testimonial-card glass-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"Premium quality, neat packaging, and the biscuits feel so healthy. Best homemade snacks in Udupi!"</p>
-                    <div class="author-info">
-                        <h4>Rahul Shetty</h4>
-                        <p>Food Enthusiast</p>
-                    </div>
-                </div>
-                <div class="testimonial-card glass-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"Ordered cupcakes and chips for my family gathering. Everyone loved it. Authentic taste and very hygienic."</p>
-                    <div class="author-info">
-                        <h4>Megha Nair</h4>
-                        <p>Event Organizer</p>
-                    </div>
-                </div>
-                <div class="testimonial-card glass-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"The crispiness of the potato chips is perfect. Always fresh and packed properly for delivery."</p>
-                    <div class="author-info">
-                        <h4>Rohan Pai</h4>
-                        <p>Software Engineer</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="slider-controls reveal fade-up">
-                <button class="slider-btn" onclick="slideTestimonial(-1)"><i class="ph ph-arrow-left"></i></button>
-                <button class="slider-btn" onclick="slideTestimonial(1)"><i class="ph ph-arrow-right"></i></button>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
+    <!-- FAQ Section -->
     <section class="faq">
         <div class="container">
             <div class="section-header reveal fade-up">
@@ -2369,9 +2614,9 @@
                 <div>
                     <h4 class="footer-heading">Legal</h4>
                     <ul class="footer-links">
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#" data-legal="privacy-modal">Privacy Policy</a></li>
+                        <li><a href="#" data-legal="refund-modal">Refund Policy</a></li>
+                        <li><a href="#" data-legal="terms-modal">Terms of Service</a></li>
                     </ul>
                 </div>
             </div>
@@ -2827,6 +3072,53 @@
         }
 
         // ==========================================================================
+        // LEGAL MODALS
+        // ==========================================================================
+        function openLegalModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLegalModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Close on outside click
+        document.querySelectorAll('.legal-modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // Close on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const openModal = document.querySelector('.legal-modal-overlay.open');
+                if (openModal) {
+                    openModal.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            }
+        });
+
+        // Attach click listeners to footer legal links
+        document.querySelectorAll('[data-legal]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const modalId = this.getAttribute('data-legal');
+                openLegalModal(modalId);
+            });
+        });
+
+        // ==========================================================================
         // UI & ANIMATIONS INITIALIZATION
         // ==========================================================================
         document.addEventListener('DOMContentLoaded', () => {
@@ -2840,6 +3132,8 @@
 
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function(e) {
+                    // Skip if it's a legal link (has data-legal)
+                    if (this.hasAttribute('data-legal')) return;
                     e.preventDefault();
                     lenis.scrollTo(this.getAttribute('href'));
                     document.getElementById('mobile-menu').classList.remove('active');
@@ -2968,12 +3262,6 @@
         window.closeLightbox = function() { lightbox.close();
             document.body.style.overflow = ''; }
         lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-
-        window.slideTestimonial = function(dir) {
-            const slider = document.getElementById('t-slider');
-            const cardWidth = slider.querySelector('.testimonial-card').offsetWidth + 30;
-            slider.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
-        }
     </script>
 </body>
 </html>
