@@ -556,6 +556,7 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
+            max-height: 100%;
         }
         .cart-empty-msg {
             text-align: center;
@@ -572,6 +573,7 @@
             padding: 12px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border-color);
+            flex-shrink: 0;
         }
         .cart-item img {
             width: 70px;
@@ -639,6 +641,7 @@
             padding: 24px;
             border-top: 1px solid var(--border-color);
             background: var(--bg-alt);
+            flex-shrink: 0;
         }
         .cart-total {
             display: flex;
@@ -756,6 +759,26 @@
         .radio-card:has(input:checked) {
             border-color: var(--soft-orange);
             background: rgba(255, 155, 66, 0.05);
+        }
+        .radio-card.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .radio-card.disabled label {
+            cursor: not-allowed;
+        }
+        .radio-card .coming-soon {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.05);
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            display: inline-block;
+            margin-top: 6px;
+        }
+        [data-theme="dark"] .radio-card .coming-soon {
+            background: rgba(255,255,255,0.1);
         }
 
         .conditional-fields {
@@ -1954,17 +1977,20 @@
                 <div class="form-section">
                     <h4>2. Delivery Option</h4>
                     <div class="radio-group">
-                        <div class="radio-card">
-                            <input type="radio" name="delivery_type" id="del-home" value="home" required onchange="toggleDeliveryOptions()">
+                        <!-- Home Delivery disabled -->
+                        <div class="radio-card disabled">
+                            <input type="radio" name="delivery_type" id="del-home" value="home" disabled>
                             <label for="del-home">Home Delivery</label>
+                            <span class="coming-soon">Coming Soon</span>
                         </div>
+                        <!-- Self Pickup (only active) -->
                         <div class="radio-card">
-                            <input type="radio" name="delivery_type" id="del-pickup" value="pickup" required onchange="toggleDeliveryOptions()">
+                            <input type="radio" name="delivery_type" id="del-pickup" value="pickup" required checked onchange="toggleDeliveryOptions()">
                             <label for="del-pickup">Self Pickup</label>
                         </div>
                     </div>
 
-                    <!-- Home Delivery Fields -->
+                    <!-- Home Delivery Fields (hidden) -->
                     <div id="home-fields" class="conditional-fields">
                         <div class="form-group">
                             <label>Complete Address *</label>
@@ -1989,15 +2015,15 @@
                         <div class="error-msg" id="del-date-error"></div>
                     </div>
 
-                    <!-- Self Pickup Fields -->
-                    <div id="pickup-fields" class="conditional-fields">
+                    <!-- Self Pickup Fields (active) -->
+                    <div id="pickup-fields" class="conditional-fields active">
                         <div class="form-group">
                             <label>Preferred Collection Date *</label>
-                            <input type="date" id="pickup-date" class="form-control">
+                            <input type="date" id="pickup-date" class="form-control" required>
                         </div>
                         <div class="form-group">
                             <label>Preferred Collection Time *</label>
-                            <input type="time" id="pickup-time" class="form-control">
+                            <input type="time" id="pickup-time" class="form-control" required>
                         </div>
                         <div class="error-msg" id="pickup-date-error"></div>
                     </div>
@@ -2007,21 +2033,26 @@
                 <div class="form-section">
                     <h4>3. Payment Method</h4>
                     <div class="radio-group">
+                        <!-- Cash on Pickup (only active) -->
                         <div class="radio-card">
-                            <input type="radio" name="payment_type" id="pay-cod" value="COD" required onchange="togglePaymentOptions()">
-                            <label for="pay-cod" id="label-pay-cod">Cash on Delivery/Pickup</label>
+                            <input type="radio" name="payment_type" id="pay-cod" value="COD" required checked onchange="togglePaymentOptions()">
+                            <label for="pay-cod">Cash on Pickup</label>
                         </div>
-                        <div class="radio-card">
-                            <input type="radio" name="payment_type" id="pay-upi" value="UPI" required onchange="togglePaymentOptions()">
+                        <!-- UPI disabled -->
+                        <div class="radio-card disabled">
+                            <input type="radio" name="payment_type" id="pay-upi" value="UPI" disabled>
                             <label for="pay-upi">UPI Payment</label>
+                            <span class="coming-soon">Coming Soon</span>
                         </div>
-                        <div class="radio-card">
-                            <input type="radio" name="payment_type" id="pay-later" value="Pay Later" required onchange="togglePaymentOptions()">
+                        <!-- Pay Later disabled -->
+                        <div class="radio-card disabled">
+                            <input type="radio" name="payment_type" id="pay-later" value="Pay Later" disabled>
                             <label for="pay-later">Pay Later</label>
+                            <span class="coming-soon">Coming Soon</span>
                         </div>
                     </div>
 
-                    <!-- UPI QR Placeholder -->
+                    <!-- UPI QR Placeholder (hidden) -->
                     <div id="upi-fields" class="conditional-fields">
                         <div class="qr-placeholder">
                             <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=dummy@upi&pn=HomeBite&am=0" alt="Dummy QR Code">
@@ -2076,8 +2107,8 @@
                 <div class="track-step" id="step-4">
                     <div class="track-icon"><i class="ph ph-truck"></i></div>
                     <div class="track-content">
-                        <h4 id="step-4-title">Shipped / Ready</h4>
-                        <p id="step-4-desc">Your order is on the way.</p>
+                        <h4 id="step-4-title">Ready for Pickup</h4>
+                        <p id="step-4-desc">You can collect your order now.</p>
                     </div>
                 </div>
             </div>
@@ -2796,27 +2827,14 @@
         }
 
         function toggleDeliveryOptions() {
-            const isHome = document.getElementById('del-home').checked;
+            // Only Self Pickup is active; Home Delivery is disabled.
+            // Ensure pickup fields are shown and home fields hidden.
             const isPickup = document.getElementById('del-pickup').checked;
-
             const homeFields = document.getElementById('home-fields');
             const pickupFields = document.getElementById('pickup-fields');
             const labelCod = document.getElementById('label-pay-cod');
 
-            if (isHome) {
-                homeFields.classList.add('active');
-                document.getElementById('del-address').required = true;
-                document.getElementById('del-landmark').required = true;
-                document.getElementById('del-pincode').required = true;
-                document.getElementById('del-date').required = true;
-                document.getElementById('del-time').required = true;
-
-                pickupFields.classList.remove('active');
-                document.getElementById('pickup-date').required = false;
-                document.getElementById('pickup-time').required = false;
-
-                labelCod.innerText = "Cash on Delivery";
-            } else if (isPickup) {
+            if (isPickup) {
                 pickupFields.classList.add('active');
                 document.getElementById('pickup-date').required = true;
                 document.getElementById('pickup-time').required = true;
@@ -2834,6 +2852,8 @@
         }
 
         function togglePaymentOptions() {
+            // Only COD is active; UPI and Pay Later are disabled.
+            // Hide UPI fields if not selected.
             const isUPI = document.getElementById('pay-upi').checked;
             const upiFields = document.getElementById('upi-fields');
             if (isUPI) {
@@ -2882,21 +2902,9 @@
                 isValid = false;
             }
 
-            const isHome = document.getElementById('del-home').checked;
+            // Only Self Pickup is active, so check pickup fields
             const isPickup = document.getElementById('del-pickup').checked;
-
-            if (isHome) {
-                const dDate = document.getElementById('del-date').value;
-                const dTime = document.getElementById('del-time').value;
-                const errEl = document.getElementById('del-date-error');
-                if (dDate && dTime) {
-                    const res = validateOrderDateTime(dDate, dTime, false);
-                    if (!res.valid) { errEl.innerText = res.msg;
-                        errEl.style.display = 'block';
-                        isValid = false; } else { errEl.style.display = 'none'; }
-                } else { isValid = false;
-                    errEl.style.display = 'none'; }
-            } else if (isPickup) {
+            if (isPickup) {
                 const pDate = document.getElementById('pickup-date').value;
                 const pTime = document.getElementById('pickup-time').value;
                 const errEl = document.getElementById('pickup-date-error');
@@ -2916,11 +2924,14 @@
 
         document.getElementById('checkout-form').addEventListener('input', validateForm);
 
-        function getNextOrderId(type) {
-            const key = type === 'HD' ? 'hd_order_seq' : 'sp_order_seq';
-            let seq = parseInt(localStorage.getItem(key)) || 1;
-            localStorage.setItem(key, seq + 1);
-            return type + String(seq).padStart(4, '0');
+        // Generate random order ID with prefix (HD or SP)
+        function generateOrderId(prefix) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = prefix + '-';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
         }
 
         function formatDate(dateStr) {
@@ -2940,9 +2951,10 @@
         document.getElementById('checkout-form').addEventListener('submit', function(e) {
             e.preventDefault();
 
-            const isHome = document.getElementById('del-home').checked;
-            const orderTypePrefix = isHome ? 'HD' : 'SP';
-            const orderId = getNextOrderId(orderTypePrefix);
+            // Only Self Pickup is allowed
+            const isHome = false; // always pickup
+            const orderTypePrefix = 'SP';
+            const orderId = generateOrderId(orderTypePrefix);
 
             const name = document.getElementById('cust-name').value;
             const phone = document.getElementById('cust-phone').value;
@@ -2951,7 +2963,7 @@
             let subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
 
             let msg =
-                `Home Bite by Jyothi\n\nOrder ID:\n${orderId}\n\nCustomer Name:\n${name}\n\nPhone Number:\n${phone}\n\nOrder Type:\n${isHome ? 'Home Delivery' : 'Self Pickup'}\n\nProducts:\n\n`;
+                `Home Bite by Jyothi\n\nOrder ID:\n${orderId}\n\nCustomer Name:\n${name}\n\nPhone Number:\n${phone}\n\nOrder Type:\nSelf Pickup\n\nProducts:\n\n`;
 
             cart.forEach(item => {
                 msg += `${item.name}\nQuantity: ${item.qty} ${item.unit}\nPrice: ₹${item.price * item.qty}\n\n`;
@@ -2964,23 +2976,17 @@
             msg += `Payment Status:\n${paymentStatus}\n\n`;
 
             let paymentMethodStr = paymentType;
-            if (paymentType === 'COD') paymentMethodStr = isHome ? 'Cash on Delivery' : 'Cash on Pickup';
+            if (paymentType === 'COD') paymentMethodStr = 'Cash on Pickup';
             msg += `Payment Method:\n${paymentMethodStr}\n\n`;
 
-            if (isHome) {
-                msg +=
-                    `Delivery Address:\n${document.getElementById('del-address').value}, ${document.getElementById('del-landmark').value} - ${document.getElementById('del-pincode').value}\n\n`;
-                msg += `Preferred Delivery Date:\n${formatDate(document.getElementById('del-date').value)}\n\n`;
-                msg += `Preferred Delivery Time:\n${formatTime(document.getElementById('del-time').value)}\n\n`;
-            } else {
-                msg += `Pickup Date:\n${formatDate(document.getElementById('pickup-date').value)}\n\n`;
-                msg += `Pickup Time:\n${formatTime(document.getElementById('pickup-time').value)}\n\n`;
-            }
+            // Always pickup
+            msg += `Pickup Date:\n${formatDate(document.getElementById('pickup-date').value)}\n\n`;
+            msg += `Pickup Time:\n${formatTime(document.getElementById('pickup-time').value)}\n\n`;
 
             msg += `Grand Total:\n₹${subtotal}`;
 
             // Save order for tracking simulation
-            const trackData = { id: orderId, type: isHome ? 'home' : 'pickup', timestamp: Date.now() };
+            const trackData = { id: orderId, type: 'pickup', timestamp: Date.now() };
             localStorage.setItem('hb_active_order', JSON.stringify(trackData));
 
             const encoded = encodeURIComponent(msg);
@@ -3002,10 +3008,8 @@
             const mins = elapsed / (1000 * 60);
             const hrs = elapsed / (1000 * 60 * 60);
 
-            if (hrs >= 28 && order.type === 'home') return { step: 4, msg: 'Shipped', desc: 'Your order is on the way.' };
-            if (hrs >= 24 && order.type === 'pickup') return { step: 4, msg: 'Ready for Pickup',
-            desc: 'You can collect your order now.' };
-            if (hrs >= 24 && order.type === 'home') return { step: 3, msg: 'Packed', desc: 'Waiting for delivery partner.' };
+            // Since only pickup, we customize
+            if (hrs >= 24) return { step: 4, msg: 'Ready for Pickup', desc: 'You can collect your order now.' };
             if (hrs >= 4) return { step: 3, msg: 'Preparing Your Order', desc: 'We are making your treats fresh.' };
             if (mins >= 30) return { step: 2, msg: 'Received Order', desc: 'We have acknowledged your order.' };
             return { step: 1, msg: 'Order Placed', desc: 'Your order has been successfully placed.' };
@@ -3015,18 +3019,12 @@
             document.getElementById('track-order-id').innerText = order.id;
             const state = getTrackingState(order);
 
-            // Customize step 4 text based on type
+            // Customize step 4 for pickup
             const s4Title = document.getElementById('step-4-title');
             const s4Desc = document.getElementById('step-4-desc');
-            if (order.type === 'pickup') {
-                s4Title.innerText = "Ready for Pickup";
-                if (state.step === 4) s4Desc.innerText = "You can collect your order now.";
-                else s4Desc.innerText = "We'll notify when ready.";
-            } else {
-                s4Title.innerText = "Shipped";
-                if (state.step === 4) s4Desc.innerText = "Your order is on the way.";
-                else s4Desc.innerText = "Will be shipped soon.";
-            }
+            s4Title.innerText = "Ready for Pickup";
+            if (state.step === 4) s4Desc.innerText = "You can collect your order now.";
+            else s4Desc.innerText = "We'll notify when ready.";
 
             for (let i = 1; i <= 4; i++) {
                 const el = document.getElementById('step-' + i);
